@@ -1,0 +1,13 @@
+when:
+  - event: [push, pull_request, manual]
+    branch: [main, ci-test]
+
+engine: microvm
+image: nixos
+
+environment:
+  RUST_BOY_PASS_NOT_IMPLEMENTED: "0"
+
+steps:
+  - name: Test
+    command: nix develop --command cargo test --no-fail-fast sm83
