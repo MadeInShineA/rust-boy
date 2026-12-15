@@ -1,6 +1,6 @@
 when:
   - event: [push, pull_request, manual]
-    branch: [main, ci-test]
+    branch: [main]
 
 engine: microvm
 image: nixos
@@ -9,5 +9,9 @@ environment:
   RUST_BOY_PASS_NOT_IMPLEMENTED: "0"
 
 steps:
+  - name: Setup submodules
+    command: git submodule update --init --recursive
+  - name: Prepare Nix devshell
+    command: nix develop --command true
   - name: Test
     command: nix develop --command cargo test --no-fail-fast sm83
